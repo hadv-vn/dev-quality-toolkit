@@ -1,0 +1,28 @@
+{
+  "name": "dev-common",
+  "description": "Quy ước nền tảng áp dụng cho MỌI repo bất kể stack: soạn commit message chuẩn + bắt buộc mô tả đầy đủ (skill /dev-common:commit), khởi tạo file rule phong cách code cho project theo 9 triết lý lập trình huyền thoại — Linus Torvalds, John Carmack, Ken Thompson & Rob Pike, Kent Beck, Martin Fowler, Donald Knuth & Guido van Rossum, Jeff Dean, antirez, DHH (skill /dev-common:init + agent init-project, nội dung chuẩn ở skill style-rules), tư vấn nên dùng agent nào trong toàn marketplace cho một việc cụ thể (skill /dev-common:agent-advisor), review code tổng quát ngôn ngữ-trung lập (code-reviewer), audit bảo mật baseline (security-baseline-auditor), rà soát quy ước ghi log (logging-advisor) và phân tích log sản xuất diện rộng (log-analyzer), phân loại việc/issue (task-classifier), cùng các agent xử lý tài liệu/quy trình xuyên suốt không phụ thuộc giai đoạn SDLC cụ thể: review Markdown (docs-reviewer), viết tài liệu kỹ thuật (doc-writer), ghi Architecture Decision Record (adr-writer), tổng hợp CHANGELOG (changelog-writer), đối chiếu checklist chất lượng kiểu CMMI/TMMi (qms-compliance-checker), tạo/duy trì Requirements Traceability Matrix (rtm-manager), theo dõi tiến độ WBS/sprint (progress-tracker), truy nguyên nguyên nhân gốc sự cố (root-cause-analyzer), quét nợ kỹ thuật (tech-debt-tracker), viết mô tả PR (pr-description-writer), và giải thích codebase cho người mới (onboarding-guide).",
+  "version": "0.3.0",
+  "author": {
+    "name": "coder.hadv",
+    "email": "coder.hadv@gmail.com"
+  },
+  "agents": [
+    "./agents/code-reviewer.md",
+    "./agents/security-baseline-auditor.md",
+    "./agents/logging-advisor.md",
+    "./agents/task-classifier.md",
+    "./agents/docs-reviewer.md",
+    "./agents/doc-writer.md",
+    "./agents/adr-writer.md",
+    "./agents/changelog-writer.md",
+    "./agents/qms-compliance-checker.md",
+    "./agents/rtm-manager.md",
+    "./agents/progress-tracker.md",
+    "./agents/root-cause-analyzer.md",
+    "./agents/log-analyzer.md",
+    "./agents/tech-debt-tracker.md",
+    "./agents/pr-description-writer.md",
+    "./agents/onboarding-guide.md",
+    "./agents/init-project.md"
+  ]
+}

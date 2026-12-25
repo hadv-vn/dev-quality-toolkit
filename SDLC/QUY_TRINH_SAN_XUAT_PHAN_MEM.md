@@ -2,8 +2,9 @@
 
 Tài liệu này mô tả quy trình sản xuất phần mềm theo 7 giai đoạn chuẩn, kèm theo
 các hoạt động chất lượng xuyên suốt. Ở mỗi giai đoạn, tài liệu chỉ ra agent
-tương ứng trong bộ `dev-quality-toolkit` (plugin `developer`) có thể hỗ trợ,
-và skill điều phối (`/developer:<tên-skill>`) tự chọn đúng agent cần dùng cho
+tương ứng trong bộ `dev-quality-toolkit` (chủ yếu plugin `software-workflow`,
+một số agent/skill quy ước xuyên suốt nằm ở plugin `dev-common`) có thể hỗ trợ,
+và skill điều phối (`/software-workflow:<tên-skill>`) tự chọn đúng agent cần dùng cho
 giai đoạn đó, để nhóm vừa hiểu quy trình, vừa biết dùng công cụ nào vào lúc
 nào.
 
@@ -131,7 +132,7 @@ Phân tích yêu cầu" được tách thành 2 bước rõ ràng hơn: khám ph
 sơ bộ trước, rồi mới đặc tả yêu cầu chính thức) vào bộ agent cụ thể có sẵn
 trong `dev-quality-toolkit`, để nhóm biết dùng agent/skill nào ở bước nào.
 
-Mỗi giai đoạn có một **skill điều phối** (`/developer:<tên-skill>`) — tự chọn
+Mỗi giai đoạn có một **skill điều phối** (`/software-workflow:<tên-skill>`) — tự chọn
 đúng agent cần dùng theo nhu cầu thực tế của tình huống (không chạy cho đủ
 bộ), chạy chúng, và tổng hợp kết quả. Có thể gọi trực tiếp từng agent nếu chỉ
 cần một việc cụ thể, hoặc dùng skill điều phối khi cần một vòng xử lý đầy đủ
@@ -187,7 +188,7 @@ cầu chi tiết.
 vấn đề, hoặc ước lượng effort chi tiết quá sớm khi yêu cầu chưa rõ — đây là
 nguyên nhân rework tốn kém nhất trong toàn bộ quy trình.
 
-**Skill điều phối:** `/developer:discovery-planning`
+**Skill điều phối:** `/software-workflow:discovery-planning`
 
 **Agent hỗ trợ trong toolkit:**
 | Việc cần làm | Agent |
@@ -213,7 +214,7 @@ tài liệu chính thức, có thể truy xuất được (traceable) về sau.
 **Đầu ra:** SRS, RTM khởi tạo (nếu dự án cần truy xuất theo chuẩn V-Model/
 CMMI).
 
-**Skill điều phối:** `/developer:requirements-analysis`
+**Skill điều phối:** `/software-workflow:requirements-analysis`
 
 **Agent hỗ trợ trong toolkit:**
 | Việc cần làm | Agent |
@@ -243,7 +244,7 @@ thống, API, mô hình dữ liệu, UI/UX — trước khi code.
 **Đầu ra:** Sơ đồ kiến trúc (HLD/LLD), đặc tả API, ERD/migration, wireframe
 UI, các ADR, Test Plan.
 
-**Skill điều phối:** `/developer:architecture-design`
+**Skill điều phối:** `/software-workflow:architecture-design`
 
 **Agent hỗ trợ trong toolkit:**
 | Việc cần làm | Agent |
@@ -278,8 +279,8 @@ UI, các ADR, Test Plan.
 
 **Đầu ra:** Code đã merge vào nhánh chính, có test đi kèm, đã qua review.
 
-**Skill điều phối:** `/developer:implementation` (phản hồi nhanh trong lúc
-code) — khi đã xong và sắp merge, dùng `/developer:pre-merge` làm cổng kiểm
+**Skill điều phối:** `/software-workflow:implementation` (phản hồi nhanh trong lúc
+code) — khi đã xong và sắp merge, dùng `/software-workflow:pre-merge` làm cổng kiểm
 tra cuối (tổng hợp PASS/WARN/FAIL nghiêm ngặt hơn).
 
 **Agent hỗ trợ trong toolkit:**
@@ -295,7 +296,7 @@ tra cuối (tổng hợp PASS/WARN/FAIL nghiêm ngặt hơn).
 | Nâng cấp version package, xử lý breaking change | `dependency-upgrader` |
 | Quét và ưu tiên hóa nợ kỹ thuật (TODO, code chết, API deprecated) | `tech-debt-tracker` |
 | Sinh/cập nhật tài liệu API và docstring từ code | `api-doc-generator` |
-| Viết commit message theo convention dự án | skill `/my-style:commit` |
+| Viết commit message theo convention dự án | skill `/dev-common:commit` |
 | Viết mô tả Pull Request từ diff | `pr-description-writer` |
 
 ---
@@ -317,7 +318,7 @@ hoạt động đúng như kỳ vọng và đạt tiêu chí ra (exit criteria) 
 **Đầu ra:** Báo cáo coverage, test suite tự động, danh sách lỗi đã/chưa sửa,
 RTM cập nhật (nếu dự án có dùng).
 
-**Skill điều phối:** `/developer:verification-testing`
+**Skill điều phối:** `/software-workflow:verification-testing`
 
 **Agent hỗ trợ trong toolkit:**
 | Việc cần làm | Agent |
@@ -348,7 +349,7 @@ toàn, có thể lặp lại.
 **Đầu ra:** Changelog, phần mềm đang chạy ở production, pipeline CI/CD ổn
 định.
 
-**Skill điều phối:** `/developer:release-deployment`
+**Skill điều phối:** `/software-workflow:release-deployment`
 
 **Agent hỗ trợ trong toolkit:**
 | Việc cần làm | Agent |
@@ -379,7 +380,7 @@ tục cải thiện.
 **Đầu ra:** Hệ thống ổn định, sự cố được xử lý đúng nguyên nhân gốc, tài liệu
 luôn cập nhật.
 
-**Skill điều phối:** `/developer:operation-maintenance`
+**Skill điều phối:** `/software-workflow:operation-maintenance`
 
 **Agent hỗ trợ trong toolkit:**
 | Việc cần làm | Agent |
@@ -419,7 +420,7 @@ Một số hoạt động không thuộc riêng một giai đoạn nào mà ch�
   phát hiện sớm cổng chất lượng nào đang bị bỏ qua — tương tự vai trò khối
   Quality Management độc lập tại các tổ chức đạt CMMI Level 5 như FSoft.
 - **Tư vấn chọn agent:** khi không chắc nên dùng agent/skill nào cho một việc
-  cụ thể, dùng `/developer:agent-advisor` — nó đọc trực tiếp danh sách agent
+  cụ thể, dùng `/dev-common:agent-advisor` — nó đọc trực tiếp danh sách agent
   đã đăng ký và ranh giới từng agent, luôn đúng với hiện trạng repo.
 
 ---
@@ -431,16 +432,16 @@ chạy cho đủ bộ) và gợi ý skill của giai đoạn kế tiếp:
 
 | Giai đoạn | Skill |
 |---|---|
-| 1. Discovery & Planning | `/developer:discovery-planning` |
-| 2. Requirements Analysis | `/developer:requirements-analysis` |
-| 3. Architecture & Design | `/developer:architecture-design` |
-| 4. Implementation | `/developer:implementation` |
-| 5. Verification & Testing | `/developer:verification-testing` |
-| 6. Release & Deployment | `/developer:release-deployment` |
-| 7. Operation & Maintenance | `/developer:operation-maintenance` |
-| Xuyên suốt — commit | `/my-style:commit` |
-| Xuyên suốt — cổng kiểm tra trước merge | `/developer:pre-merge` |
-| Xuyên suốt — tư vấn chọn agent | `/developer:agent-advisor` |
+| 1. Discovery & Planning | `/software-workflow:discovery-planning` |
+| 2. Requirements Analysis | `/software-workflow:requirements-analysis` |
+| 3. Architecture & Design | `/software-workflow:architecture-design` |
+| 4. Implementation | `/software-workflow:implementation` |
+| 5. Verification & Testing | `/software-workflow:verification-testing` |
+| 6. Release & Deployment | `/software-workflow:release-deployment` |
+| 7. Operation & Maintenance | `/software-workflow:operation-maintenance` |
+| Xuyên suốt — commit | `/dev-common:commit` |
+| Xuyên suốt — cổng kiểm tra trước merge | `/software-workflow:pre-merge` |
+| Xuyên suốt — tư vấn chọn agent | `/dev-common:agent-advisor` |
 
 ---
 
@@ -448,20 +449,20 @@ chạy cho đủ bộ) và gợi ý skill của giai đoạn kế tiếp:
 
 | Tôi đang... | Nên dùng |
 |---|---|
-| Có một ý tưởng còn rất mơ hồ, chưa biết bắt đầu từ đâu | `/developer:discovery-planning` |
-| Ý tưởng đã rõ, cần đặc tả thành SRS chính thức | `/developer:requirements-analysis` |
-| Lên kế hoạch cho một tính năng lớn chưa có | `system-architect` (hoặc `/developer:architecture-design`) |
-| Đang code, cần một vòng kiểm tra nhanh | `/developer:implementation` |
-| Chuẩn bị merge một PR | `/developer:pre-merge` |
+| Có một ý tưởng còn rất mơ hồ, chưa biết bắt đầu từ đâu | `/software-workflow:discovery-planning` |
+| Ý tưởng đã rõ, cần đặc tả thành SRS chính thức | `/software-workflow:requirements-analysis` |
+| Lên kế hoạch cho một tính năng lớn chưa có | `system-architect` (hoặc `/software-workflow:architecture-design`) |
+| Đang code, cần một vòng kiểm tra nhanh | `/software-workflow:implementation` |
+| Chuẩn bị merge một PR | `/software-workflow:pre-merge` |
 | Code chạy chậm hoặc nghi ngờ leak | `performance-profiler` |
 | Nghi ngờ lỗ hổng bảo mật trong code đã viết | `security-auditor` |
 | Cần soát rủi ro bảo mật TRƯỚC khi code, ở bước thiết kế | `threat-modeler` |
 | Cần số effort cụ thể (person-day) cho yêu cầu đã rõ | `project-estimator` |
-| Chuẩn bị release | `/developer:release-deployment` (`changelog-writer` → `release-manager` → `deployment-validator`) |
-| Production đang down/lỗi NGAY BÂY GIỜ, cần quyết định ngay | `incident-commander` (hoặc `/developer:operation-maintenance`) |
+| Chuẩn bị release | `/software-workflow:release-deployment` (`changelog-writer` → `release-manager` → `deployment-validator`) |
+| Production đang down/lỗi NGAY BÂY GIỜ, cần quyết định ngay | `incident-commander` (hoặc `/software-workflow:operation-maintenance`) |
 | Production đã ổn định, cần tìm nguyên nhân gốc | `log-analyzer` → `root-cause-analyzer` |
 | Codebase có nhiều nợ kỹ thuật không biết bắt đầu từ đâu | `tech-debt-tracker` |
 | Thành viên mới cần hiểu dự án | `onboarding-guide` |
 | Yêu cầu nghiệp vụ còn mơ hồ, cần user story + acceptance criteria rõ ràng | `requirements-analyst` |
 | Cần kiểm tra một tính năng đã đủ hồ sơ theo quy trình chất lượng chưa | `qms-compliance-checker` |
-| Không chắc nên dùng agent nào | `/developer:agent-advisor` |
+| Không chắc nên dùng agent nào | `/dev-common:agent-advisor` |

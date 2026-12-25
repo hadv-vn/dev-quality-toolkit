@@ -110,7 +110,7 @@
 <body>
 
 <h1>Hướng dẫn đặt prompt để sản xuất phần mềm đúng quy trình SDLC</h1>
-<p class="subtitle">Dựa trên bộ 45 agent &amp; skill plugin <code>developer</code> — dev-quality-toolkit · Cập nhật 2026-10-08</p>
+<p class="subtitle">Dựa trên bộ agent &amp; skill plugin <code>dev-common</code> + <code>software-workflow</code> — dev-quality-toolkit · Cập nhật 2026-12-25</p>
 
 <h2>0. Nguyên tắc chung khi đặt prompt</h2>
 <div class="tip-box">
@@ -119,7 +119,7 @@
   <li><b>Nêu rõ trạng thái hiện tại</b> — "chưa có code", "kiến trúc đã chốt chưa", "migration đã viết ra chưa". Đây là trục Claude Code dùng để chọn đúng agent giữa các cặp dễ nhầm (vd. <code>threat-modeler</code> trước code vs <code>security-auditor</code> sau code đã viết).</li>
   <li><b>Nêu rõ file/module cụ thể</b> thay vì mô tả chung chung — "review giúp file <code>order.py</code>" tốt hơn "review code giúp".</li>
   <li><b>Phần lớn agent ở giai đoạn Thiết kế/Kiểm thử/Vận hành chỉ phân tích &amp; báo cáo</b>, không tự sửa file — nếu cần hành động, nối thêm yêu cầu dùng agent có quyền Write/Edit tương ứng.</li>
-  <li><b>Không chắc nên dùng agent nào?</b> Gọi <code>/developer:agent-advisor</code> kèm mô tả việc — nó đọc trực tiếp <code>plugin.json</code> để tư vấn đúng theo hiện trạng repo.</li>
+  <li><b>Không chắc nên dùng agent nào?</b> Gọi <code>/dev-common:agent-advisor</code> kèm mô tả việc — nó đọc trực tiếp <code>plugin.json</code> để tư vấn đúng theo hiện trạng repo.</li>
 </ol>
 </div>
 
@@ -185,7 +185,7 @@
 <tr><td>Nâng cấp version package/framework cụ thể</td><td><code>dependency-upgrader</code></td></tr>
 <tr><td>Quét &amp; ưu tiên hóa nợ kỹ thuật toàn repo</td><td><code>tech-debt-tracker</code></td></tr>
 <tr><td>Sinh/cập nhật tài liệu API từ code (OpenAPI, docstring)</td><td><code>api-doc-generator</code></td></tr>
-<tr><td>Viết commit message theo convention rồi commit</td><td>skill <code>/my-style:commit</code></td></tr>
+<tr><td>Viết commit message theo convention rồi commit</td><td>skill <code>/dev-common:commit</code></td></tr>
 <tr><td>Viết mô tả Pull Request từ diff</td><td><code>pr-description-writer</code></td></tr>
 </table>
 <div class="prompt">"Review giúp commit vừa rồi sửa màn hình login bằng Kotlin coroutine." → android-commit-reviewer</div>
@@ -229,10 +229,10 @@
 <h2>8. Hoạt động xuyên suốt toàn bộ quy trình</h2>
 <table>
 <tr><th>Việc cần làm</th><th>Agent / Skill</th></tr>
-<tr><td>Điều phối reviewer theo stack, gộp checklist PASS/WARN/FAIL trước merge</td><td>skill <code>/developer:pre-merge</code></td></tr>
+<tr><td>Điều phối reviewer theo stack, gộp checklist PASS/WARN/FAIL trước merge</td><td>skill <code>/software-workflow:pre-merge</code></td></tr>
 <tr><td>Đối chiếu dự án/tính năng với checklist quality gate (ADR, test, security audit, changelog...)</td><td><code>qms-compliance-checker</code></td></tr>
 <tr><td>Nối từng ID yêu cầu với thiết kế/code/PR/test case (RTM)</td><td><code>rtm-manager</code></td></tr>
-<tr><td>Tư vấn nên dùng agent nào cho một việc cụ thể</td><td>skill <code>/developer:agent-advisor</code></td></tr>
+<tr><td>Tư vấn nên dùng agent nào cho một việc cụ thể</td><td>skill <code>/dev-common:agent-advisor</code></td></tr>
 </table>
 
 <h2>9. Tóm tắt nhanh — chọn công cụ theo tình huống</h2>
@@ -254,7 +254,7 @@
 </table>
 
 <div class="footer">
-Nguồn: plugin <code>developer</code> v0.4.0 — dev-quality-toolkit · Tài liệu gốc: <code>SDLC/QUY_TRINH_SAN_XUAT_PHAN_MEM.md</code>, <code>SDLC/DANH_SACH_AI_AGENT_VA_VI_DU_PROMPT.md</code>
+Nguồn: plugin <code>dev-common</code> v0.2.0 + <code>software-workflow</code> v0.2.0 — dev-quality-toolkit · Tài liệu gốc: <code>SDLC/QUY_TRINH_SAN_XUAT_PHAN_MEM.md</code>, <code>SDLC/DANH_SACH_AI_AGENT_VA_VI_DU_PROMPT.md</code>
 </div>
 
 </body>

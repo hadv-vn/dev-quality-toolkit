@@ -13,22 +13,10 @@
       "version": "0.1.0"
     },
     {
-      "name": "developer",
-      "source": "./developer",
-      "description": "Bộ agent phục vụ senior developer: review commit theo stack (Android, Qt C++/C), review code Python (PEP8 + bảo mật), audit lỗ hổng bảo mật đa ngôn ngữ, phân tích hiệu năng (bottleneck, query chậm, N+1, memory leak), review tài liệu Markdown. Kèm skill /developer:pre-merge (dùng /my-style:commit để commit) và /developer:health-dashboard (tạo dashboard HTML health check toàn project: bảo mật, dependency, test coverage, nợ kỹ thuật, kiến trúc).",
-      "version": "0.4.0"
-    },
-    {
       "name": "teacher",
       "source": "./teacher",
       "description": "Agent giáo viên xuất sắc, chuyên gia môn GDCD (lớp 6-9) và Giáo dục kinh tế và pháp luật (lớp 10-12): soạn bài giảng, giáo án/kế hoạch bài dạy, slide PowerPoint, phiếu học tập, ra đề kiểm tra, ma trận, bản đặc tả bằng Word/Excel/PowerPoint.",
       "version": "0.1.0"
-    },
-    {
-      "name": "my-style",
-      "source": "./my-style",
-      "description": "Nguyên tắc và phong cách cá nhân áp dụng xuyên suốt mọi dự án (naming, cấu trúc, quy trình làm việc, điểm nhấn riêng). Kèm skill /my-style:commit và agent init-project + skill /my-style:init (khởi tạo file rule phong cách code cho project theo 9 triết lý lập trình huyền thoại).",
-      "version": "0.2.0"
     },
     {
       "name": "android-toolkit",
@@ -41,6 +29,54 @@
       "source": "./ai-transformation",
       "description": "Agent và skill đối chiếu một project/lát cắt với tiêu chuẩn nội bộ \"AI Transformation v3.0\" (artefact theo 11 bước Build Playbook, Delegation Map L0-L5/Leash A-A+, 3 cơ chế governance, 3 luật cứng, Decision Log thật, RTM, telemetry, 3 cổng Viva mini — skill /ai-transformation:audit), và tính KPI theo Program §8 (KPI vận hành từ telemetry thật + Knowledge Health c1-c7 tự đọc repo, không bịa số — skill /ai-transformation:kpi).",
       "version": "0.2.0"
+    },
+    {
+      "name": "game-design-toolkit",
+      "source": "./game-design-toolkit",
+      "description": "Bộ agent thiết kế game tu tiên/xianxia: GDD/vòng lặp gameplay + hệ thống cảnh giới (cultivation-progression-designer), skill/combat/ngũ hành/AI boss-PvP kèm mô phỏng TTK (combat-designer), kinh tế game — source/sink, gacha+pity, IAP/VIP, định giá VN, cấm dark pattern/P2W vô hạn, bắt buộc minh bạch gacha (game-economy-designer), và thế giới quan/cốt truyện/đặt tên theo văn hóa Đạo giáo-Phật giáo-thần thoại Trung Quốc (xianxia-narrative-writer).",
+      "version": "0.1.0"
+    },
+    {
+      "name": "dev-common",
+      "source": "./dev-common",
+      "description": "Quy ước nền tảng cho MỌI repo: skill /dev-common:commit soạn commit message chuẩn + bắt buộc mô tả đầy đủ, /dev-common:init + agent init-project (khởi tạo file rule phong cách code theo 9 triết lý lập trình huyền thoại, nội dung chuẩn ở skill style-rules — kế thừa từ plugin my-style đã gỡ bỏ) và /dev-common:agent-advisor tư vấn chọn agent trong toàn marketplace; agent code-reviewer (review tổng quát ngôn ngữ-trung lập), security-baseline-auditor (bảo mật baseline), logging-advisor (quy ước ghi log), log-analyzer (phân tích log sản xuất diện rộng), task-classifier (phân loại việc), docs-reviewer, doc-writer, adr-writer, changelog-writer, qms-compliance-checker, rtm-manager, progress-tracker, root-cause-analyzer, tech-debt-tracker, pr-description-writer, onboarding-guide (kế thừa từ plugin developer đã gỡ bỏ).",
+      "version": "0.3.0"
+    },
+    {
+      "name": "software-workflow",
+      "source": "./software-workflow",
+      "description": "Quy trình vòng đời đầy đủ cho repo backend/web/app: api-contract-reviewer, migration-safety-reviewer, test-gate-checker, deploy-readiness-checker, cùng toàn bộ agent SDLC kế thừa từ plugin developer đã gỡ bỏ (review theo stack Android/Qt/Python, security/performance/architecture/dependency audit sâu, test unit/E2E/coverage/flaky, design requirements/HLD/LLD/API/data/UI/threat-model/estimate, devops CI/IaC/Docker/release/incident, refactor/dependency-upgrade) và 9 skill điều phối theo giai đoạn SDLC (/software-workflow:discovery-planning...operation-maintenance, pre-merge, health-dashboard).",
+      "version": "0.2.0"
+    },
+    {
+      "name": "game-workflow",
+      "source": "./game-workflow",
+      "description": "Quy trình vòng đời cho repo game (không phụ thuộc engine): agent build-pipeline-reviewer (cấu hình build/CI), asset-pipeline-reviewer (naming/budget/trùng lặp asset), game-performance-profiler (soát code gây giật lag), playtest-feedback-analyzer (tổng hợp feedback playtest thành action item).",
+      "version": "0.1.0"
+    },
+    {
+      "name": "jira-tools",
+      "source": "./jira-tools",
+      "description": "[KHUNG RỖNG] Dự kiến MCP server + skill nối công cụ quản lý việc chung của team (Jira/Linear/GitHub Issues). Hiện chỉ có skill /jira-tools:setup hướng dẫn cấu hình khi team đã chốt tracker.",
+      "version": "0.0.1"
+    },
+    {
+      "name": "game-unity",
+      "source": "./game-unity",
+      "description": "Chi tiết riêng Unity: agent unity-specialist review MonoBehaviour lifecycle, ScriptableObject, prefab, Addressables, coroutine/async, URP/HDRP, IL2CPP/Player Settings.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "game-unreal",
+      "source": "./game-unreal",
+      "description": "Chi tiết riêng Unreal Engine: agent unreal-specialist review UObject GC/UPROPERTY, vòng đời Actor/Component, replication/RPC, Gameplay Ability System, packaging/cooking.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "game-godot",
+      "source": "./game-godot",
+      "description": "Chi tiết riêng Godot: agent godot-specialist review resource dùng chung (.tres), signal connect/disconnect, vòng đời node, _process vs _physics_process, export preset.",
+      "version": "0.1.0"
     }
   ]
 }

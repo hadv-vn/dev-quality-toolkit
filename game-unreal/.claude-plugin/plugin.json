@@ -1,0 +1,12 @@
+{
+  "name": "game-unreal",
+  "description": "Chi tiết riêng Unreal Engine: agent unreal-specialist review C++ (UObject/Actor/Component lifecycle, UPROPERTY/UFUNCTION, Gameplay Ability System), Blueprint, Nanite/Lumen, replication/networking, và cấu hình packaging/build.",
+  "version": "0.1.0",
+  "author": {
+    "name": "coder.hadv",
+    "email": "coder.hadv@gmail.com"
+  },
+  "agents": [
+    "./agents/unreal-specialist.md"
+  ]
+}

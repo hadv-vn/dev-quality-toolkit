@@ -1,0 +1,15 @@
+{
+  "name": "game-workflow",
+  "description": "Quy trình vòng đời cho repo game, không phụ thuộc engine cụ thể: review cấu hình build/pipeline (platform target, CI build game), review asset pipeline (naming, import setting, size budget), phân tích hiệu năng (frame time, draw call, memory/GC), và tổng hợp phân loại feedback playtest thành action item.",
+  "version": "0.1.0",
+  "author": {
+    "name": "coder.hadv",
+    "email": "coder.hadv@gmail.com"
+  },
+  "agents": [
+    "./agents/build-pipeline-reviewer.md",
+    "./agents/asset-pipeline-reviewer.md",
+    "./agents/game-performance-profiler.md",
+    "./agents/playtest-feedback-analyzer.md"
+  ]
+}

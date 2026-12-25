@@ -201,13 +201,13 @@ rõ tiêu chí nào chưa đạt, lý do, kế hoạch khắc phục).
 
 | Gate | Thời điểm | Người phê duyệt | Tiêu chí chính | Agent/skill hỗ trợ kiểm tra |
 |---|---|---|---|---|
-| **G0** | Cuối giai đoạn 1 (Discovery & Planning) | Ban lãnh đạo / Sponsor | Có hợp đồng/SOW, kế hoạch dự án, nguồn lực, rủi ro ban đầu | `/developer:discovery-planning` |
-| **G1** | Cuối giai đoạn 2 (Requirements Analysis) | KH + PM | SRS/Backlog đã review, KH ký duyệt, RTM khởi tạo | `requirements-analyst`, `/developer:requirements-analysis` |
-| **G2** | Cuối giai đoạn 3 (Architecture & Design) | SA + PM (+ KH nếu hợp đồng yêu cầu) | HLD/LLD đã review, ADR cho quyết định lớn, threat model, Test Plan | `qms-compliance-checker`, `threat-modeler`, `/developer:architecture-design` |
-| **G3** | Cuối giai đoạn 4 (Implementation) | TL | Code đã review và merge, unit test đạt ngưỡng, CI xanh | các reviewer theo stack, `test-coverage-analyzer`, `/developer:pre-merge` |
-| **G4** | Cuối giai đoạn 5 (Verification & Testing) | Test Lead + PM | Test case đã chạy đủ, không còn defect Critical/High mở, báo cáo test | `qms-compliance-checker`, `/developer:verification-testing` |
-| **G5** | Trước triển khai production (trong giai đoạn 6) | PM (+ KH) | UAT đạt, release note, kế hoạch rollback, pre-flight check đạt | `release-manager`, `deployment-validator`, `/developer:release-deployment` |
-| **G6** | Sau triển khai (chuyển sang giai đoạn 7) | PM + OPS | Smoke test production đạt, monitoring bình thường trong thời gian theo dõi | `log-analyzer`, `/developer:operation-maintenance` |
+| **G0** | Cuối giai đoạn 1 (Discovery & Planning) | Ban lãnh đạo / Sponsor | Có hợp đồng/SOW, kế hoạch dự án, nguồn lực, rủi ro ban đầu | `/software-workflow:discovery-planning` |
+| **G1** | Cuối giai đoạn 2 (Requirements Analysis) | KH + PM | SRS/Backlog đã review, KH ký duyệt, RTM khởi tạo | `requirements-analyst`, `/software-workflow:requirements-analysis` |
+| **G2** | Cuối giai đoạn 3 (Architecture & Design) | SA + PM (+ KH nếu hợp đồng yêu cầu) | HLD/LLD đã review, ADR cho quyết định lớn, threat model, Test Plan | `qms-compliance-checker`, `threat-modeler`, `/software-workflow:architecture-design` |
+| **G3** | Cuối giai đoạn 4 (Implementation) | TL | Code đã review và merge, unit test đạt ngưỡng, CI xanh | các reviewer theo stack, `test-coverage-analyzer`, `/software-workflow:pre-merge` |
+| **G4** | Cuối giai đoạn 5 (Verification & Testing) | Test Lead + PM | Test case đã chạy đủ, không còn defect Critical/High mở, báo cáo test | `qms-compliance-checker`, `/software-workflow:verification-testing` |
+| **G5** | Trước triển khai production (trong giai đoạn 6) | PM (+ KH) | UAT đạt, release note, kế hoạch rollback, pre-flight check đạt | `release-manager`, `deployment-validator`, `/software-workflow:release-deployment` |
+| **G6** | Sau triển khai (chuyển sang giai đoạn 7) | PM + OPS | Smoke test production đạt, monitoring bình thường trong thời gian theo dõi | `log-analyzer`, `/software-workflow:operation-maintenance` |
 | **G7** | Kết thúc dự án (Phụ lục — Đóng dự án) | Sponsor + KH | Biên bản nghiệm thu, bàn giao đủ tài liệu, báo cáo đóng dự án | `qms-compliance-checker` |
 
 ---
@@ -219,7 +219,7 @@ rõ tiêu chí nào chưa đạt, lý do, kế hoạch khắc phục).
 **Mục tiêu:** Xác định dự án có nên làm không, làm trong phạm vi nào, với
 nguồn lực/ngân sách/thời gian nào, và cách quản lý ra sao.
 
-**Skill điều phối:** `/developer:discovery-planning`
+**Skill điều phối:** `/software-workflow:discovery-planning`
 
 ### E — Điều kiện vào
 - Có đề nghị/yêu cầu dự án từ khách hàng hoặc nội bộ (RFP, ý tưởng sản
@@ -294,7 +294,7 @@ thúc dự kiến từng milestone (làm baseline để đo schedule variance v�
 **phải làm gì** (yêu cầu chức năng) và **phải đạt chất lượng thế nào** (yêu
 cầu phi chức năng), trước khi thiết kế.
 
-**Skill điều phối:** `/developer:requirements-analysis`
+**Skill điều phối:** `/software-workflow:requirements-analysis`
 
 ### E — Điều kiện vào
 - Gate G0 đã qua.
@@ -371,7 +371,7 @@ glossary nghiệp vụ, RTM, review record, biên bản xác nhận yêu cầu.
 trúc tổng thể (HLD), thiết kế chi tiết từng module (LLD), API contract, mô
 hình dữ liệu, thiết kế bảo mật — đủ để developer code mà không phải tự đoán.
 
-**Skill điều phối:** `/developer:architecture-design`
+**Skill điều phối:** `/software-workflow:architecture-design`
 
 Giai đoạn này chia làm 3 bước con theo thứ tự: **2A. Kiến trúc & HLD** →
 **2B. Thiết kế chi tiết (LLD, API, DB)** → **2C. Lập kế hoạch kiểm thử**
@@ -484,8 +484,8 @@ Số lỗi tìm được khi review thiết kế, effort thiết kế thực t�
 **Mục tiêu:** Hiện thực hóa thiết kế thành code chạy được, đúng chuẩn, có
 test bảo vệ, đã qua review, và tích hợp liên tục vào nhánh chính.
 
-**Skill điều phối:** `/developer:implementation` (phản hồi nhanh trong lúc
-code) — khi sắp merge, dùng `/developer:pre-merge` làm cổng kiểm tra cuối.
+**Skill điều phối:** `/software-workflow:implementation` (phản hồi nhanh trong lúc
+code) — khi sắp merge, dùng `/software-workflow:pre-merge` làm cổng kiểm tra cuối.
 
 ### E — Điều kiện vào
 - Gate G2 đã qua cho phạm vi sắp code (hoặc story đã đạt **Definition of
@@ -559,8 +559,8 @@ báo cáo CI (test, coverage, scan), RTM cập nhật.
 | Rà soát / nâng cấp dependency | `dependency-auditor`, `dependency-upgrader` |
 | Quét nợ kỹ thuật | `tech-debt-tracker` |
 | Sinh API doc, docstring | `api-doc-generator` |
-| Commit message, mô tả PR | skill `/my-style:commit`, `pr-description-writer` |
-| Kiểm tra trước khi merge | skill `/developer:pre-merge` |
+| Commit message, mô tả PR | skill `/dev-common:commit`, `pr-description-writer` |
+| Kiểm tra trước khi merge | skill `/software-workflow:pre-merge` |
 | Sửa CI fail | `ci-fixer` |
 
 ---
@@ -572,7 +572,7 @@ báo cáo CI (test, coverage, scan), RTM cập nhật.
 khi tới người dùng; cung cấp thông tin khách quan về chất lượng để ra quyết
 định phát hành.
 
-**Skill điều phối:** `/developer:verification-testing`
+**Skill điều phối:** `/software-workflow:verification-testing`
 
 ### Các cấp độ kiểm thử (V-Model)
 
@@ -681,7 +681,7 @@ defect log, Test Summary Report, RTM hoàn chỉnh.
 **Mục tiêu:** Đưa bản phần mềm đã kiểm thử vào production một cách an toàn,
 có kiểm soát, có khả năng quay lui, và được khách hàng chấp nhận.
 
-**Skill điều phối:** `/developer:release-deployment`
+**Skill điều phối:** `/software-workflow:release-deployment`
 
 ### E — Điều kiện vào
 - Gate G4 đã qua.
@@ -777,7 +777,7 @@ gian từ commit tới production (lead time), số defect phát hiện trong UA
 **Mục tiêu:** Giữ hệ thống chạy ổn định theo SLA/SLO, xử lý sự cố nhanh và
 đúng nguyên nhân gốc, tiếp tục cải tiến phần mềm.
 
-**Skill điều phối:** `/developer:operation-maintenance`
+**Skill điều phối:** `/software-workflow:operation-maintenance`
 
 ### Các loại bảo trì
 
@@ -1415,4 +1415,4 @@ repository dự án.
 | Version | Ngày | Nội dung |
 |---|---|---|
 | 1.0 | 2026-10-06 | Bản đầu tiên |
-| 1.1 | 2026-10-17 | Đổi sang khung 7 giai đoạn (đồng bộ với `QUY_TRINH_SAN_XUAT_PHAN_MEM.md`): Giai đoạn 0-6 cũ renumber thành 1-7, Giai đoạn 7 cũ (Đóng dự án) chuyển thành Phụ lục ngoài khung 7 giai đoạn. Mã gate G0-G7 giữ nguyên, chỉ đổi mô tả "Thời điểm". Thêm dòng "Skill điều phối" (`/developer:discovery-planning`...`/developer:operation-maintenance`) cho mỗi giai đoạn. |
+| 1.1 | 2026-10-17 | Đổi sang khung 7 giai đoạn (đồng bộ với `QUY_TRINH_SAN_XUAT_PHAN_MEM.md`): Giai đoạn 0-6 cũ renumber thành 1-7, Giai đoạn 7 cũ (Đóng dự án) chuyển thành Phụ lục ngoài khung 7 giai đoạn. Mã gate G0-G7 giữ nguyên, chỉ đổi mô tả "Thời điểm". Thêm dòng "Skill điều phối" (`/software-workflow:discovery-planning`...`/software-workflow:operation-maintenance`) cho mỗi giai đoạn. |

@@ -16,7 +16,7 @@ description: >
   không rỗng/rubber-stamp), **RTM** không còn story "mồ côi", và
   **telemetry** đo bằng giờ người thật (không suy từ token) — rồi báo cáo
   PASS/MISSING/N-A theo từng bước kèm **3 cổng Viva mini**. Khác
-  `qms-compliance-checker` (plugin `developer`) — agent đó dùng checklist
+  `qms-compliance-checker` (plugin `dev-common`) — agent đó dùng checklist
   CMMI/TMMi chung (ADR, test coverage, changelog...) áp dụng cho MỌI dự án,
   không biết các khái niệm L0-L5/Leash A-A+/Decision Log/RTM riêng của
   chương trình AI Transformation; agent này CHỈ áp dụng đúng bộ tiêu chuẩn

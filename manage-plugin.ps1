@@ -3,11 +3,17 @@ $repoPath = $PSScriptRoot
 
 $allPlugins = @(
     @{ Name = "agent-architect"; Description = "Thiet ke va tao moi cac AI sub-agent chuyen nghiep" }
-    @{ Name = "developer"; Description = "Review commit (Android, Qt C++/C), code Python, bao mat, hieu nang" }
     @{ Name = "teacher"; Description = "Agent giao vien GDCD / Giao duc kinh te va phap luat" }
-    @{ Name = "my-style"; Description = "Nguyen tac/phong cach ca nhan + khoi tao file rule phong cach code cho project (9 triet ly lap trinh huyen thoai)" }
     @{ Name = "android-toolkit"; Description = "Agent viet mock test cho Android (unit test JVM Mockito-Kotlin/MockK/Robolectric, instrumented test Espresso/Compose Test)" }
     @{ Name = "ai-transformation"; Description = "Doi chieu project voi tieu chuan noi bo AI Transformation v3.0 (L0-L5, Leash A/A+, Decision Log, RTM, telemetry, Viva mini)" }
+    @{ Name = "game-design-toolkit"; Description = "Agent thiet ke game tu tien/xianxia: GDD/canh gioi, combat/ngu hanh/TTK, kinh te game (chong dark pattern/P2W), the gioi quan/cot truyen" }
+    @{ Name = "dev-common"; Description = "Quy uoc nen tang moi repo: commit, init file rule phong cach (9 triet ly), agent-advisor, review tong quat, bao mat baseline, log, phan loai viec, doc/quy trinh xuyen suot" }
+    @{ Name = "software-workflow"; Description = "Toan bo SDLC phan mem: API/migration/test/deploy, review theo stack, security/design/devops sau (ke thua tu developer)" }
+    @{ Name = "game-workflow"; Description = "Quy trinh game (khong phu thuoc engine): build pipeline, asset pipeline, hieu nang, playtest feedback" }
+    @{ Name = "jira-tools"; Description = "[KHUNG RONG] MCP server + skill noi tracker (Jira/Linear/GitHub Issues) - chua cau hinh that" }
+    @{ Name = "game-unity"; Description = "Chi tiet rieng Unity: MonoBehaviour, ScriptableObject, prefab, Addressables, URP/HDRP, IL2CPP" }
+    @{ Name = "game-unreal"; Description = "Chi tiet rieng Unreal: UObject GC/UPROPERTY, Actor/Component, replication/RPC, GAS, packaging" }
+    @{ Name = "game-godot"; Description = "Chi tiet rieng Godot: resource dung chung, signal, vong doi node, _process vs _physics_process" }
 )
 
 Write-Host ""

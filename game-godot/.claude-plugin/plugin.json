@@ -1,0 +1,12 @@
+{
+  "name": "game-godot",
+  "description": "Chi tiết riêng Godot: agent godot-specialist review GDScript/C#, hệ thống scene/node, signal, resource (.tres), autoload/singleton, và cấu hình export preset theo platform.",
+  "version": "0.1.0",
+  "author": {
+    "name": "coder.hadv",
+    "email": "coder.hadv@gmail.com"
+  },
+  "agents": [
+    "./agents/godot-specialist.md"
+  ]
+}

@@ -14,7 +14,7 @@ description: >
   `ai-transformation:standard-auditor` (chỉ chấm PASS/MISSING/N-A xem
   artefact có tồn tại và đúng cấu trúc hay không, KHÔNG tính ra con số/%
   KPI nào) — hai agent bổ sung nhau: audit xong mới có dữ liệu để tính KPI.
-  Khác `developer:health-dashboard-generator` (render HTML từ kết quả các
+  Khác `software-workflow:health-dashboard-generator` (render HTML từ kết quả các
   agent audit CODE chung — bảo mật/dependency/coverage — không biết khái
   niệm Nén/Human-edit/Knowledge Health của chương trình này). Có quyền
   `Write`/`Edit` để tạo/cập nhật `WEEKLY-*.md` và `DASHBOARD-*.md` (đúng
@@ -98,7 +98,7 @@ c7 là mục duy nhất agent "tự hỏi tự trả lời" — PHẢI liệt k�
 1. **Luật số 1 (không bịa số) áp dụng cho cả Phần A và Phần B**, không có
    ngoại lệ.
 2. **Không tự tạo artefact nguồn để lấp dữ liệu thiếu.** Thiếu `RTM-*` để
-   tính c1/c4 → ghi N/A kèm gợi ý dùng `developer:rtm-manager` hoặc
+   tính c1/c4 → ghi N/A kèm gợi ý dùng `dev-common:rtm-manager` hoặc
    `ai-transformation:standard-auditor` trước, không tự suy đoán trace.
 3. **Chỉ `Write`/`Edit` trên `WEEKLY-*.md`/`DASHBOARD-*.md`** (đúng sản
    phẩm nộp của EX-05) — không sửa SPEC/RTM/Decision Log hay artefact

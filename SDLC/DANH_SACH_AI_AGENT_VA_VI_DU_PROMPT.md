@@ -1,13 +1,15 @@
 # Danh sách AI Agent & Ví dụ cách đặt prompt
 
-Tài liệu này giới thiệu toàn bộ **45 agent** (plugin `developer`, version `0.5.0`)
+Tài liệu này giới thiệu toàn bộ agent thuộc SDLC phần mềm — phân bổ giữa
+plugin `dev-common` (quy ước/doc xuyên suốt) và `software-workflow` (các giai
+đoạn SDLC cụ thể, kế thừa từ plugin `developer` cũ đã gỡ bỏ) —
 trong `dev-quality-toolkit`, nhóm theo **7 giai đoạn SDLC** đã mô tả tại
 [`QUY_TRINH_SAN_XUAT_PHAN_MEM.md`](./QUY_TRINH_SAN_XUAT_PHAN_MEM.md). Mỗi agent
 chỉ làm **một việc duy nhất** — khi gặp yêu cầu, hãy mô tả đúng việc cần làm,
 Claude Code sẽ tự chọn agent phù hợp dựa trên nội dung prompt; không cần gọi
 tên agent theo cú pháp đặc biệt.
 
-Mỗi giai đoạn còn có một **skill điều phối** (`/developer:<tên-skill>`) — tự
+Mỗi giai đoạn còn có một **skill điều phối** (`/software-workflow:<tên-skill>`) — tự
 chọn đúng agent cần dùng cho tình huống cụ thể trong giai đoạn đó (không chạy
 cho đủ bộ), chạy chúng, và tổng hợp kết quả; dùng khi cần một vòng xử lý đầy
 đủ cho cả giai đoạn thay vì gọi từng agent lẻ.
@@ -15,7 +17,7 @@ cho đủ bộ), chạy chúng, và tổng hợp kết quả; dùng khi cần m�
 > Cách dùng nhanh: nếu không chắc nên dùng agent nào, cứ mô tả vấn đề bằng
 > ngôn ngữ tự nhiên như các ví dụ dưới đây — mô tả CÀNG CỤ THỂ (tên file,
 > module, bối cảnh) thì agent càng làm đúng việc ngay từ lần đầu. Nếu vẫn phân
-> vân giữa hai agent gần nhau, dùng skill `/developer:agent-advisor` — nó đọc
+> vân giữa hai agent gần nhau, dùng skill `/dev-common:agent-advisor` — nó đọc
 > trực tiếp danh sách agent đã đăng ký và ranh giới của từng agent để tư vấn,
 > nên luôn đúng với hiện trạng repo kể cả khi tài liệu này chưa kịp cập nhật.
 
@@ -42,7 +44,7 @@ cho đủ bộ), chạy chúng, và tổng hợp kết quả; dùng khi cần m�
 
 ## 1. Discovery & Planning
 
-**Skill điều phối:** `/developer:discovery-planning`
+**Skill điều phối:** `/software-workflow:discovery-planning`
 
 ### `requirements-analyst`
 **Chức năng:** Làm rõ vấn đề/ý tưởng còn mơ hồ thành user story có cấu trúc
@@ -57,7 +59,7 @@ Analysis — nếu yêu cầu vẫn còn thiếu chi tiết sau bước này.)
 
 ## 2. Requirements Analysis
 
-**Skill điều phối:** `/developer:requirements-analysis`
+**Skill điều phối:** `/software-workflow:requirements-analysis`
 
 ### `requirements-analyst`
 Xem mô tả ở giai đoạn 1 — dùng lại ở đây nếu yêu cầu đưa vào giai đoạn này
@@ -75,7 +77,7 @@ vẫn còn thiếu đối tượng dùng/phạm vi/acceptance criteria.
 
 ## 3. Architecture & Design
 
-**Skill điều phối:** `/developer:architecture-design`
+**Skill điều phối:** `/software-workflow:architecture-design`
 
 ### `system-architect`
 **Chức năng:** Lập kế hoạch kiến trúc cho một tính năng/hệ thống lớn chưa tồn tại, so sánh trade-off giữa các phương án CHƯA chốt.
@@ -144,8 +146,8 @@ vẫn còn thiếu đối tượng dùng/phạm vi/acceptance criteria.
 
 ## 4. Implementation
 
-**Skill điều phối:** `/developer:implementation` (phản hồi nhanh trong lúc
-code) — khi sắp merge, dùng `/developer:pre-merge` làm cổng kiểm tra cuối.
+**Skill điều phối:** `/software-workflow:implementation` (phản hồi nhanh trong lúc
+code) — khi sắp merge, dùng `/software-workflow:pre-merge` làm cổng kiểm tra cuối.
 
 ### `android-commit-reviewer`
 **Chức năng:** Review commit/diff Android (Kotlin/Java, Gradle, Compose, Manifest) trước khi merge.
@@ -191,15 +193,15 @@ code) — khi sắp merge, dùng `/developer:pre-merge` làm cổng kiểm tra c
 **Chức năng:** Viết mô tả Pull Request dựa trên diff giữa nhánh và base branch.
 **Ví dụ prompt:** "Viết giúp mô tả PR cho nhánh feature/payment-retry so với main."
 
-### Skill `/my-style:commit`
-**Chức năng:** Viết commit message BẮT BUỘC có mô tả rõ ràng, đầy đủ (cái gì/tại sao/ảnh hưởng) rồi tạo commit sau khi người dùng xác nhận. (Trước đây là `/developer:commit` — đã gộp vào plugin `my-style` vì cùng logic an toàn, chỉ khác mức yêu cầu chi tiết message.)
-**Ví dụ prompt:** `/my-style:commit`
+### Skill `/dev-common:commit`
+**Chức năng:** Viết commit message BẮT BUỘC có mô tả rõ ràng, đầy đủ (cái gì/tại sao/ảnh hưởng) rồi tạo commit sau khi người dùng xác nhận. (Trước đây tách ở plugin `my-style` riêng, nay đã gộp vào `dev-common` cùng với skill `init`/agent `init-project` sau khi gỡ bỏ plugin `my-style`.)
+**Ví dụ prompt:** `/dev-common:commit`
 
 ---
 
 ## 5. Verification & Testing
 
-**Skill điều phối:** `/developer:verification-testing`
+**Skill điều phối:** `/software-workflow:verification-testing`
 
 ### `e2e-test-runner`
 **Chức năng:** Viết và/hoặc chạy integration/E2E test cho một luồng nghiệp vụ hoặc API cụ thể.
@@ -228,7 +230,7 @@ code) — khi sắp merge, dùng `/developer:pre-merge` làm cổng kiểm tra c
 
 ## 6. Release & Deployment
 
-**Skill điều phối:** `/developer:release-deployment`
+**Skill điều phối:** `/software-workflow:release-deployment`
 
 ### `docker-optimizer`
 **Chức năng:** Tối ưu Dockerfile theo 3 trục: kích thước image, layer caching, bảo mật (non-root, pin version).
@@ -260,7 +262,7 @@ code) — khi sắp merge, dùng `/developer:pre-merge` làm cổng kiểm tra c
 
 ## 7. Operation & Maintenance
 
-**Skill điều phối:** `/developer:operation-maintenance`
+**Skill điều phối:** `/software-workflow:operation-maintenance`
 
 ### `incident-commander`
 **Chức năng:** Điều phối phản ứng khi sự cố production ĐANG DIỄN RA — xác định severity, checklist hành động ngay, bằng chứng cần thu thập (không tự thực hiện khắc phục).
@@ -307,15 +309,15 @@ Xem mô tả đầy đủ ở giai đoạn 2 (Requirements Analysis) — khởi 
 nhật tiếp ở giai đoạn 5 (Verification & Testing); mang tính xuyên suốt nên
 được liệt kê riêng ở đây trong mục lục.
 
-### Skill `/developer:pre-merge`
-**Chức năng:** Điều phối các reviewer theo đúng stack công nghệ của diff, gộp kết quả thành một checklist PASS/WARN/FAIL duy nhất trước khi merge. Dùng làm cổng kiểm tra cuối của giai đoạn 4 (Implementation) — khác `/developer:implementation` (dùng trong lúc code, phản hồi nhanh từng phần).
-**Ví dụ prompt:** `/developer:pre-merge`
+### Skill `/software-workflow:pre-merge`
+**Chức năng:** Điều phối các reviewer theo đúng stack công nghệ của diff, gộp kết quả thành một checklist PASS/WARN/FAIL duy nhất trước khi merge. Dùng làm cổng kiểm tra cuối của giai đoạn 4 (Implementation) — khác `/software-workflow:implementation` (dùng trong lúc code, phản hồi nhanh từng phần).
+**Ví dụ prompt:** `/software-workflow:pre-merge`
 
-### Skill `/developer:agent-advisor`
+### Skill `/dev-common:agent-advisor`
 **Chức năng:** Tư vấn nên dùng agent nào trong plugin cho một việc cụ thể — đọc trực tiếp `plugin.json` + mô tả/ranh giới từng agent (luôn đúng hiện trạng, không dựa danh sách tĩnh), đối chiếu bảng phân biệt các cặp agent dễ nhầm, trả về agent (hoặc chuỗi agent) phù hợp kèm prompt mẫu.
-**Ví dụ prompt:** `/developer:agent-advisor` "Tôi cần thiết kế lại luồng thanh toán, không biết nên bắt đầu từ agent nào."
+**Ví dụ prompt:** `/dev-common:agent-advisor` "Tôi cần thiết kế lại luồng thanh toán, không biết nên bắt đầu từ agent nào."
 
-### Skill `/my-style:commit`
+### Skill `/dev-common:commit`
 Xem mô tả đầy đủ ở giai đoạn 4 (Implementation).
 
 ---
@@ -324,16 +326,16 @@ Xem mô tả đầy đủ ở giai đoạn 4 (Implementation).
 
 | Giai đoạn | Skill |
 |---|---|
-| 1. Discovery & Planning | `/developer:discovery-planning` |
-| 2. Requirements Analysis | `/developer:requirements-analysis` |
-| 3. Architecture & Design | `/developer:architecture-design` |
-| 4. Implementation | `/developer:implementation` |
-| 5. Verification & Testing | `/developer:verification-testing` |
-| 6. Release & Deployment | `/developer:release-deployment` |
-| 7. Operation & Maintenance | `/developer:operation-maintenance` |
-| Xuyên suốt — commit | `/my-style:commit` |
-| Xuyên suốt — cổng kiểm tra trước merge | `/developer:pre-merge` |
-| Xuyên suốt — tư vấn chọn agent | `/developer:agent-advisor` |
+| 1. Discovery & Planning | `/software-workflow:discovery-planning` |
+| 2. Requirements Analysis | `/software-workflow:requirements-analysis` |
+| 3. Architecture & Design | `/software-workflow:architecture-design` |
+| 4. Implementation | `/software-workflow:implementation` |
+| 5. Verification & Testing | `/software-workflow:verification-testing` |
+| 6. Release & Deployment | `/software-workflow:release-deployment` |
+| 7. Operation & Maintenance | `/software-workflow:operation-maintenance` |
+| Xuyên suốt — commit | `/dev-common:commit` |
+| Xuyên suốt — cổng kiểm tra trước merge | `/software-workflow:pre-merge` |
+| Xuyên suốt — tư vấn chọn agent | `/dev-common:agent-advisor` |
 
 ---
 

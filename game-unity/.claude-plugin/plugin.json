@@ -1,0 +1,12 @@
+{
+  "name": "game-unity",
+  "description": "Chi tiết riêng Unity: agent unity-specialist review C#/MonoBehaviour, ScriptableObject, prefab, Addressables/Asset Bundle, URP/HDRP, DOTS/ECS khi dùng, và cấu hình build (IL2CPP, platform player settings).",
+  "version": "0.1.0",
+  "author": {
+    "name": "coder.hadv",
+    "email": "coder.hadv@gmail.com"
+  },
+  "agents": [
+    "./agents/unity-specialist.md"
+  ]
+}
