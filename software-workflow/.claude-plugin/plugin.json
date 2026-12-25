@@ -1,7 +1,7 @@
 {
   "name": "software-workflow",
-  "description": "Quy trình vòng đời đầy đủ cho repo backend/web/app: review hợp đồng API (REST/GraphQL, backward compatibility) và review commit theo stack (Android, Qt C++/C, Python PEP8+bảo mật), an toàn migration database và review thiết kế schema, cổng test trước merge/deploy và kiểm tra sẵn sàng deploy, cùng toàn bộ agent SDLC kế thừa từ plugin developer: audit bảo mật/hiệu năng/kiến trúc/dependency sâu theo ngôn ngữ, viết và phân tích test (unit/E2E/coverage/flaky), thiết kế (requirements, HLD/LLD, API, data model, UI/UX, threat model STRIDE, estimate, PoC, test plan), devops (CI fix, pre-flight deploy, IaC, Docker, release plan, incident real-time), refactor an toàn và nâng cấp dependency. Kèm 9 skill điều phối theo giai đoạn SDLC (/software-workflow:discovery-planning, requirements-analysis, architecture-design, implementation, pre-merge, verification-testing, release-deployment, operation-maintenance, health-dashboard) — mỗi skill chọn đúng agent cần dùng cho giai đoạn đó, không chạy cho đủ bộ.",
-  "version": "0.2.0",
+  "description": "Quy trình vòng đời đầy đủ cho repo backend/web/app: review hợp đồng API (REST/GraphQL, backward compatibility) và review commit theo stack (Android, Qt C++/C, Python PEP8+bảo mật), viết mock test Android (unit test JVM Mockito-Kotlin/MockK/Robolectric, instrumented test Espresso/Compose Test + Hilt/fake DI — kế thừa từ plugin android-toolkit đã gỡ bỏ), an toàn migration database và review thiết kế schema, cổng test trước merge/deploy và kiểm tra sẵn sàng deploy, cùng toàn bộ agent SDLC kế thừa từ plugin developer: audit bảo mật/hiệu năng/kiến trúc/dependency sâu theo ngôn ngữ, viết và phân tích test (unit/E2E/coverage/flaky), thiết kế (requirements, HLD/LLD, API, data model, UI/UX, threat model STRIDE, estimate, PoC, test plan), devops (CI fix, pre-flight deploy, IaC, Docker, release plan, incident real-time), refactor an toàn và nâng cấp dependency. Kèm 9 skill điều phối theo giai đoạn SDLC (/software-workflow:discovery-planning, requirements-analysis, architecture-design, implementation, pre-merge, verification-testing, release-deployment, operation-maintenance, health-dashboard) — mỗi skill chọn đúng agent cần dùng cho giai đoạn đó, không chạy cho đủ bộ.",
+  "version": "0.3.0",
   "author": {
     "name": "coder.hadv",
     "email": "coder.hadv@gmail.com"
@@ -12,6 +12,7 @@
     "./agents/test-gate-checker.md",
     "./agents/deploy-readiness-checker.md",
     "./agents/android-commit-reviewer.md",
+    "./agents/android-mock-test-writer.md",
     "./agents/qt-cpp-commit-reviewer.md",
     "./agents/python-pep8-security-reviewer.md",
     "./agents/security-auditor.md",

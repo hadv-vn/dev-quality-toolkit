@@ -83,10 +83,10 @@ dùng để khoanh vùng nhanh):
 | Plugin | Nhóm việc |
 |---|---|
 | `dev-common` | Commit (bắt buộc mô tả đầy đủ), khởi tạo file rule phong cách code (9 triết lý lập trình huyền thoại), review tổng quát đa ngôn ngữ, bảo mật baseline, quy ước log, phân loại issue, doc/process xuyên suốt (ADR, changelog, RTM, onboarding, PR description, progress tracking) |
-| `software-workflow` | Toàn bộ SDLC phần mềm: review theo stack (Android/Qt/Python), security/performance/architecture/dependency audit sâu, test (unit/E2E/coverage/flaky), design (requirements/HLD/LLD/API/data/UI/threat model/estimate), devops (CI/IaC/Docker/release/incident), API contract, migration, deploy readiness |
-| `game-workflow` | Build pipeline, asset pipeline, hiệu năng, playtest — không phụ thuộc engine |
+| `software-workflow` | Toàn bộ SDLC phần mềm: review theo stack (Android/Qt/Python), viết mock test Android, security/performance/architecture/dependency audit sâu, test (unit/E2E/coverage/flaky), design (requirements/HLD/LLD/API/data/UI/threat model/estimate), devops (CI/IaC/Docker/release/incident), API contract, migration, deploy readiness |
+| `game-workflow` | Build pipeline, asset pipeline, hiệu năng, playtest (vận hành kỹ thuật) — không phụ thuộc engine |
+| `game-design` | Thiết kế NỘI DUNG game tu tiên/xianxia: GDD/cảnh giới, combat/ngũ hành, kinh tế game, cốt truyện — khác `game-workflow` là vận hành kỹ thuật |
 | `game-unity` / `game-unreal` / `game-godot` | Pitfall đặc thù từng engine |
-| `android-toolkit` | Viết mock test Android |
 | `agent-architect` | Thiết kế/tạo mới sub-agent chuẩn production |
 | `ai-transformation` | Đối chiếu chuẩn nội bộ AI Transformation v3.0 + KPI |
 
@@ -118,7 +118,7 @@ trong `software-workflow` trừ khi ghi chú khác), trục phân biệt chính 
 | Sự cố | Đang diễn ra real-time, hay đã qua và có bằng chứng cụ thể, hay cần soi diện rộng? | Đang diễn ra ngay bây giờ → `incident-commander` · Đã có stack trace/bug report cụ thể → `dev-common:root-cause-analyzer` · Cần tìm pattern trên tập log lớn → `dev-common:log-analyzer` |
 | Ghi log | Review quy ước ghi log trong code, hay phân tích một tập log sản xuất cụ thể? | Quy ước/convention trong code → `dev-common:logging-advisor` · Phân tích tập log thật tìm pattern bất thường → `dev-common:log-analyzer` |
 | Release | Cần kế hoạch/checklist, nội dung changelog, hay kiểm tra cấu hình kỹ thuật? | Checklist go/no-go + rollback → `release-manager` · Nội dung thay đổi giữa 2 mốc → `dev-common:changelog-writer` · Env var/secret/health check trước deploy → `deployment-validator`, hoặc nhìn rộng hơn (migration/feature flag/rollback) → `deploy-readiness-checker` · Terraform/K8s/Helm → `iac-reviewer` · Pipeline CI đang fail → `ci-fixer` · Dockerfile → `docker-optimizer` |
-| Game | Tổng quát (build/asset/hiệu năng/playtest) hay đặc thù engine? | Tổng quát, không phụ thuộc engine → plugin `game-workflow` · Đặc thù Unity/Unreal/Godot → `game-unity:unity-specialist` / `game-unreal:unreal-specialist` / `game-godot:godot-specialist` |
+| Game | Vận hành kỹ thuật, đặc thù engine, hay thiết kế nội dung? | Build/asset/hiệu năng/playtest, không phụ thuộc engine → plugin `game-workflow` · Đặc thù Unity/Unreal/Godot → `game-unity:unity-specialist` / `game-unreal:unreal-specialist` / `game-godot:godot-specialist` · Thiết kế GDD/cảnh giới/combat/kinh tế/cốt truyện (xianxia) → plugin `game-design` |
 
 Bảng trên là đường tắt cho các trường hợp phổ biến — nếu việc cần làm không
 khớp dòng nào, quay lại Bước 2, dùng `Grep` đọc description của các agent

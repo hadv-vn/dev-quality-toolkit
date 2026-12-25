@@ -3,16 +3,15 @@ set -euo pipefail
 
 repo_path="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-names=(agent-architect teacher android-toolkit ai-transformation game-design-toolkit dev-common software-workflow game-workflow jira-tools game-unity game-unreal game-godot)
+names=(agent-architect teacher ai-transformation dev-common software-workflow game-workflow game-design jira-tools game-unity game-unreal game-godot)
 descs=(
     "Thiet ke va tao moi cac AI sub-agent chuyen nghiep"
     "Agent giao vien GDCD / Giao duc kinh te va phap luat"
-    "Agent viet mock test cho Android (unit test JVM Mockito-Kotlin/MockK/Robolectric, instrumented test Espresso/Compose Test)"
     "Doi chieu project voi tieu chuan noi bo AI Transformation v3.0 (L0-L5, Leash A/A+, Decision Log, RTM, telemetry, Viva mini)"
-    "Agent thiet ke game tu tien/xianxia: GDD/canh gioi, combat/ngu hanh/TTK, kinh te game (chong dark pattern/P2W), the gioi quan/cot truyen"
     "Quy uoc nen tang moi repo: commit, init file rule phong cach (9 triet ly), agent-advisor, review tong quat, bao mat baseline, log, phan loai viec, doc/quy trinh xuyen suot"
-    "Toan bo SDLC phan mem: API/migration/test/deploy, review theo stack, security/design/devops sau (ke thua tu developer)"
+    "Toan bo SDLC phan mem: API/migration/test/deploy, review theo stack, mock test Android, security/design/devops sau (ke thua tu developer, android-toolkit)"
     "Quy trinh game (khong phu thuoc engine): build pipeline, asset pipeline, hieu nang, playtest feedback"
+    "Thiet ke NOI DUNG game tu tien/xianxia: GDD/canh gioi, combat/ngu hanh/TTK, kinh te game (chong dark pattern/P2W), the gioi quan/cot truyen"
     "[KHUNG RONG] MCP server + skill noi tracker (Jira/Linear/GitHub Issues) - chua cau hinh that"
     "Chi tiet rieng Unity: MonoBehaviour, ScriptableObject, prefab, Addressables, URP/HDRP, IL2CPP"
     "Chi tiet rieng Unreal: UObject GC/UPROPERTY, Actor/Component, replication/RPC, GAS, packaging"

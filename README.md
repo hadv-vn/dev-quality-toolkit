@@ -34,10 +34,9 @@ chọn cài/gỡ qua menu tương tác.
 | [`game-unity`](#game-unity) | Chi tiết riêng Unity | Repo game dùng Unity |
 | [`game-unreal`](#game-unreal) | Chi tiết riêng Unreal Engine | Repo game dùng Unreal |
 | [`game-godot`](#game-godot) | Chi tiết riêng Godot | Repo game dùng Godot |
-| [`android-toolkit`](#android-toolkit) | Viết mock test cho Android | Repo Android |
+| [`game-design`](#game-design) | Thiết kế NỘI DUNG game tu tiên/xianxia: GDD/cảnh giới, combat, kinh tế game, cốt truyện (khác `game-workflow` là vận hành kỹ thuật) | Repo/tài liệu thiết kế game xianxia |
 | [`agent-architect`](#agent-architect) | Thiết kế/tạo mới sub-agent chuẩn production | Repo đang xây agent/plugin |
 | [`ai-transformation`](#ai-transformation) | Đối chiếu project với chuẩn nội bộ AI Transformation v3.0 + tính KPI | Project áp dụng chuẩn này |
-| [`game-design-toolkit`](#game-design-toolkit) | Thiết kế game tu tiên/xianxia: GDD, combat, kinh tế, cốt truyện | Repo/tài liệu thiết kế game xianxia |
 | [`teacher`](#teacher) | Soạn giáo án/slide/đề kiểm tra môn GDCD | Máy cá nhân soạn giáo án (không phải repo code) |
 
 ---
@@ -93,6 +92,7 @@ chọn cài/gỡ qua menu tương tác.
 | `test-gate-checker` | Cổng kiểm tra test trước khi merge/deploy | "Service thanh toán sắp deploy, kiểm tra cổng test giúp tôi" |
 | `deploy-readiness-checker` | Checklist sẵn sàng deploy (config, health check, rollback) | "Service này sắp deploy lên production, checklist sẵn sàng deploy giúp tôi" |
 | `android-commit-reviewer` | Review commit/diff Android (Kotlin/Java) | "Review commit này, repo Android, có vấn đề gì không" |
+| `android-mock-test-writer` | Viết unit test JVM (Mockito-Kotlin/MockK/Robolectric) hoặc instrumented test (Espresso/Compose) có mock cho Android | "Viết unit test mock cho UserViewModel, cần mock UserRepository bằng MockK và test luồng lỗi network" |
 | `qt-cpp-commit-reviewer` | Review commit/diff Qt C++/C | "Review diff Qt C++ này trước khi merge" |
 | `python-pep8-security-reviewer` | Review code Python theo PEP8 + bảo mật | "Review file `payment.py` theo PEP8 và bảo mật" |
 | `security-auditor` | Audit lỗ hổng bảo mật đa ngôn ngữ (sâu hơn `dev-common:security-baseline-auditor`) | "Audit bảo mật sâu cho module auth này" |
@@ -163,11 +163,14 @@ chọn cài/gỡ qua menu tương tác.
 |---|---|---|---|
 | `godot-specialist` | agent | Review pitfall đặc thù Godot (resource dùng chung, signal, vòng đời node) | "Scene này có leak signal connection không" |
 
-## android-toolkit
+## game-design
 
 | Tên | Loại | Dùng khi | Ví dụ gọi |
 |---|---|---|---|
-| `android-mock-test-writer` | agent | Viết unit test JVM (Mockito-Kotlin/MockK) hoặc instrumented test (Espresso/Compose) có mock | "Viết unit test mock cho UserViewModel, cần mock UserRepository bằng MockK và test luồng lỗi network" |
+| `cultivation-progression-designer` | agent | Thiết kế GDD/vòng lặp gameplay + hệ thống cảnh giới tu tiên | "Thiết kế hệ thống cảnh giới tu luyện cho game xianxia này" |
+| `combat-designer` | agent | Thiết kế combat/ngũ hành/AI boss-PvP, mô phỏng TTK | "Thiết kế cơ chế combat ngũ hành tương sinh tương khắc, kèm mô phỏng TTK" |
+| `game-economy-designer` | agent | Thiết kế kinh tế game (source/sink, gacha+pity, IAP/VIP), chống dark pattern/P2W | "Thiết kế hệ thống gacha có pity, đảm bảo minh bạch tỉ lệ" |
+| `xianxia-narrative-writer` | agent | Thế giới quan/cốt truyện/đặt tên theo văn hóa Đạo giáo-Phật giáo-thần thoại Trung Quốc | "Viết cốt truyện mở đầu và đặt tên môn phái cho game xianxia này" |
 
 ## agent-architect
 
@@ -183,15 +186,6 @@ chọn cài/gỡ qua menu tương tác.
 | `kpi` | skill | Tính KPI vận hành + Knowledge Health từ telemetry thật | `/ai-transformation:kpi` hoặc `/ai-transformation:kpi . ./telemetry.json` |
 | `standard-auditor` | agent | Agent đứng sau skill `audit`, đọc artefact thật để chấm theo chuẩn | Thường được `audit` tự gọi |
 | `kpi-analyst` | agent | Agent đứng sau skill `kpi`, tính KPI từ telemetry/code thật | Thường được `kpi` tự gọi |
-
-## game-design-toolkit
-
-| Tên | Loại | Dùng khi | Ví dụ gọi |
-|---|---|---|---|
-| `cultivation-progression-designer` | agent | Thiết kế GDD/vòng lặp gameplay + hệ thống cảnh giới tu tiên | "Thiết kế hệ thống cảnh giới tu luyện cho game xianxia này" |
-| `combat-designer` | agent | Thiết kế combat/ngũ hành/AI boss-PvP, mô phỏng TTK | "Thiết kế cơ chế combat ngũ hành tương sinh tương khắc, kèm mô phỏng TTK" |
-| `game-economy-designer` | agent | Thiết kế kinh tế game (source/sink, gacha+pity, IAP/VIP), chống dark pattern/P2W | "Thiết kế hệ thống gacha có pity, đảm bảo minh bạch tỉ lệ" |
-| `xianxia-narrative-writer` | agent | Thế giới quan/cốt truyện/đặt tên theo văn hóa Đạo giáo-Phật giáo-thần thoại Trung Quốc | "Viết cốt truyện mở đầu và đặt tên môn phái cho game xianxia này" |
 
 ## teacher
 

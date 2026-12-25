@@ -19,22 +19,10 @@
       "version": "0.1.0"
     },
     {
-      "name": "android-toolkit",
-      "source": "./android-toolkit",
-      "description": "Agent chuyên viết mock test cho hệ thống Android (unit test JVM Mockito-Kotlin/MockK/Robolectric, instrumented test Espresso/Compose Test + Hilt/fake DI), tự quyết loại test theo đối tượng cần kiểm thử.",
-      "version": "0.1.0"
-    },
-    {
       "name": "ai-transformation",
       "source": "./ai-transformation",
       "description": "Agent và skill đối chiếu một project/lát cắt với tiêu chuẩn nội bộ \"AI Transformation v3.0\" (artefact theo 11 bước Build Playbook, Delegation Map L0-L5/Leash A-A+, 3 cơ chế governance, 3 luật cứng, Decision Log thật, RTM, telemetry, 3 cổng Viva mini — skill /ai-transformation:audit), và tính KPI theo Program §8 (KPI vận hành từ telemetry thật + Knowledge Health c1-c7 tự đọc repo, không bịa số — skill /ai-transformation:kpi).",
       "version": "0.2.0"
-    },
-    {
-      "name": "game-design-toolkit",
-      "source": "./game-design-toolkit",
-      "description": "Bộ agent thiết kế game tu tiên/xianxia: GDD/vòng lặp gameplay + hệ thống cảnh giới (cultivation-progression-designer), skill/combat/ngũ hành/AI boss-PvP kèm mô phỏng TTK (combat-designer), kinh tế game — source/sink, gacha+pity, IAP/VIP, định giá VN, cấm dark pattern/P2W vô hạn, bắt buộc minh bạch gacha (game-economy-designer), và thế giới quan/cốt truyện/đặt tên theo văn hóa Đạo giáo-Phật giáo-thần thoại Trung Quốc (xianxia-narrative-writer).",
-      "version": "0.1.0"
     },
     {
       "name": "dev-common",
@@ -45,13 +33,19 @@
     {
       "name": "software-workflow",
       "source": "./software-workflow",
-      "description": "Quy trình vòng đời đầy đủ cho repo backend/web/app: api-contract-reviewer, migration-safety-reviewer, test-gate-checker, deploy-readiness-checker, cùng toàn bộ agent SDLC kế thừa từ plugin developer đã gỡ bỏ (review theo stack Android/Qt/Python, security/performance/architecture/dependency audit sâu, test unit/E2E/coverage/flaky, design requirements/HLD/LLD/API/data/UI/threat-model/estimate, devops CI/IaC/Docker/release/incident, refactor/dependency-upgrade) và 9 skill điều phối theo giai đoạn SDLC (/software-workflow:discovery-planning...operation-maintenance, pre-merge, health-dashboard).",
-      "version": "0.2.0"
+      "description": "Quy trình vòng đời đầy đủ cho repo backend/web/app: api-contract-reviewer, migration-safety-reviewer, test-gate-checker, deploy-readiness-checker, viết mock test Android (android-mock-test-writer, kế thừa từ plugin android-toolkit đã gỡ bỏ), cùng toàn bộ agent SDLC kế thừa từ plugin developer đã gỡ bỏ (review theo stack Android/Qt/Python, security/performance/architecture/dependency audit sâu, test unit/E2E/coverage/flaky, design requirements/HLD/LLD/API/data/UI/threat-model/estimate, devops CI/IaC/Docker/release/incident, refactor/dependency-upgrade) và 9 skill điều phối theo giai đoạn SDLC (/software-workflow:discovery-planning...operation-maintenance, pre-merge, health-dashboard).",
+      "version": "0.3.0"
     },
     {
       "name": "game-workflow",
       "source": "./game-workflow",
       "description": "Quy trình vòng đời cho repo game (không phụ thuộc engine): agent build-pipeline-reviewer (cấu hình build/CI), asset-pipeline-reviewer (naming/budget/trùng lặp asset), game-performance-profiler (soát code gây giật lag), playtest-feedback-analyzer (tổng hợp feedback playtest thành action item).",
+      "version": "0.1.0"
+    },
+    {
+      "name": "game-design",
+      "source": "./game-design",
+      "description": "Bộ agent thiết kế NỘI DUNG game tu tiên/xianxia (khác game-workflow là vận hành kỹ thuật): GDD/vòng lặp gameplay + hệ thống cảnh giới (cultivation-progression-designer), skill/combat/ngũ hành/AI boss-PvP kèm mô phỏng TTK (combat-designer), kinh tế game — source/sink, gacha+pity, IAP/VIP, định giá VN, cấm dark pattern/P2W vô hạn, bắt buộc minh bạch gacha (game-economy-designer), và thế giới quan/cốt truyện/đặt tên theo văn hóa Đạo giáo-Phật giáo-thần thoại Trung Quốc (xianxia-narrative-writer). Kế thừa từ plugin game-design-toolkit đã gỡ bỏ.",
       "version": "0.1.0"
     },
     {
